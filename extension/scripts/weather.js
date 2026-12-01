@@ -1,8 +1,9 @@
 import { getStore, setStore } from "./storage.js";
 
-const CACHE_KEY = "weather_cache_v1";
+const CACHE_KEY = "weather_cache_v2";
 const LOCATION_KEY = "weather_location_v1";
 const UNIT_KEY = "weather_unit_v1";
+const VIEW_KEY = "weather_view_v1";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const DEFAULT_LOCATION = {
@@ -35,7 +36,7 @@ const WMO_MAP = {
   99: { label: "Severe Storm", lore: "Shadow & Lightning of Mordor", icon: "storm" },
 };
 
-function getWeatherIconSvg(kind, isDay) {
+function getWeatherIconSvg(kind, isDay = true) {
   if (kind === "sun" && !isDay) {
     return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
       <path d="M40 14a18 18 0 1 0 10 31.8A15 15 0 0 1 40 14Z" fill="currentColor" fill-opacity="0.16"/>
@@ -106,11 +107,17 @@ function formatTemp(celsius, unit) {
   return `${Math.round(val)}°${unit}`;
 }
 
+function formatShortTemp(celsius, unit) {
+  if (celsius === null || celsius === undefined || Number.isNaN(celsius)) return "--°";
+  const val = unit === "F" ? (celsius * 9) / 5 + 32 : celsius;
+  return `${Math.round(val)}°`;
+}
+
 async function fetchOpenMeteo(lat, lon) {
   const forecastUrl =
     `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}` +
     `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,uv_index` +
-    `&daily=temperature_2m_max,temperature_2m_min,uv_index_max&timezone=auto&forecast_days=1`;
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=8`;
 
   const airUrl =
     `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}` +
@@ -131,6 +138,89 @@ async function fetchOpenMeteo(lat, lon) {
     daily: forecast.daily || {},
     air: air?.current || {},
   };
+}
+
+function renderWeekForecast(daily, unit) {
+  const grid = document.getElementById("weatherWeekView");
+  if (!grid) return;
+  grid.textContent = "";
+
+  const times = daily.time || [];
+  // Show the next 7 days (indices 1..7 if 8 days returned, else fallback to available slice)
+  const startIdx = times.length > 7 ? 1 : 0;
+  const endIdx = Math.min(times.length, startIdx + 7);
+
+  for (let i = startIdx; i < endIdx; i++) {
+    const dateObj = new Date(`${times[i]}T12:00:00`);
+    const dayName = dateObj.toLocaleDateString(undefined, { weekday: "short" });
+    const dateText = dateObj.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    const code = Number(daily.weather_code?.[i] ?? 0);
+    const wmo = WMO_MAP[code] || { label: "Changing Skies", icon: "partly" };
+    const hi = daily.temperature_2m_max?.[i];
+    const lo = daily.temperature_2m_min?.[i];
+    const uvMax = Number(daily.uv_index_max?.[i] ?? 0);
+    const uvInfo = classifyUv(uvMax);
+    const rainProb = daily.precipitation_probability_max?.[i];
+
+    const card = document.createElement("div");
+    card.className = "week-day-card";
+
+    const head = document.createElement("div");
+    head.className = "week-day-head";
+    const daySpan = document.createElement("span");
+    daySpan.className = "week-day-name";
+    daySpan.textContent = dayName;
+    const dateSpan = document.createElement("span");
+    dateSpan.className = "week-day-date";
+    dateSpan.textContent = dateText;
+    head.append(daySpan, dateSpan);
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "week-day-icon";
+    iconWrap.innerHTML = getWeatherIconSvg(wmo.icon, true);
+
+    const cond = document.createElement("div");
+    cond.className = "week-day-cond";
+    cond.textContent = wmo.label;
+
+    const temps = document.createElement("div");
+    temps.className = "week-day-temps";
+    const hiEl = document.createElement("span");
+    hiEl.className = "week-temp-hi";
+    hiEl.textContent = formatShortTemp(hi, unit);
+    const loEl = document.createElement("span");
+    loEl.className = "week-temp-lo";
+    loEl.textContent = formatShortTemp(lo, unit);
+    temps.append(hiEl, loEl);
+
+    const meta = document.createElement("div");
+    meta.className = "week-day-meta";
+    const uvPill = document.createElement("span");
+    uvPill.className = "week-meta-pill";
+    uvPill.style.color = uvInfo.color;
+    uvPill.textContent = `UV ${uvMax.toFixed(0)}`;
+    const rainPill = document.createElement("span");
+    rainPill.className = "week-meta-pill";
+    rainPill.textContent = rainProb !== undefined && rainProb !== null ? `${Math.round(rainProb)}%` : "--%";
+    meta.append(uvPill, rainPill);
+
+    card.append(head, iconWrap, cond, temps, meta);
+    grid.appendChild(card);
+  }
+}
+
+function applyWeatherView(view) {
+  const safeView = view === "week" ? "week" : "today";
+  const todayEl = document.getElementById("weatherTodayView");
+  const weekEl = document.getElementById("weatherWeekView");
+  if (todayEl && weekEl) {
+    todayEl.hidden = safeView !== "today";
+    weekEl.hidden = safeView !== "week";
+  }
+  document.querySelectorAll("[data-weather-view]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.getAttribute("data-weather-view") === safeView));
+  });
+  return safeView;
 }
 
 function renderWeather(data, location, unit) {
@@ -184,6 +274,8 @@ function renderWeather(data, location, unit) {
   aqiMeter.style.width = `${aqiInfo.pct}%`;
   aqiMeter.style.backgroundColor = aqiInfo.color;
 
+  renderWeekForecast(d, unit);
+
   const updatedTime = new Date(data.fetchedAt || Date.now()).toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
@@ -194,6 +286,7 @@ function renderWeather(data, location, unit) {
 export async function initWeather() {
   let location = await getStore(LOCATION_KEY, DEFAULT_LOCATION);
   let unit = await getStore(UNIT_KEY, "C");
+  let view = applyWeatherView(await getStore(VIEW_KEY, "today"));
   let latestData = null;
 
   const unitLabelEl = document.getElementById("unitLabel");
@@ -208,6 +301,13 @@ export async function initWeather() {
   const useGeoBtn = document.getElementById("useGeolocationBtn");
 
   unitLabelEl.textContent = `°${unit}`;
+
+  document.querySelectorAll("[data-weather-view]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      view = applyWeatherView(btn.getAttribute("data-weather-view"));
+      await setStore(VIEW_KEY, view);
+    });
+  });
 
   async function loadWeather(forceRefresh = false) {
     const updatedEl = document.getElementById("weatherUpdated");

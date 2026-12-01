@@ -33,29 +33,77 @@ Under Google Chrome’s extension architecture, a single `manifest.json` cannot 
 
 ---
 
-## 🏰 Choose Your Realm Across Middle-earth
+## 🏰 10 Middle-earth Wallpapers & Random-on-New-Tab Mode
 
-Switch realms instantly from the top control bar of every New Tab — your chosen land persists locally across sessions without reloading.
+Switch palettes instantly (`Rivendell`, `Gondor`, `Mordor`), pick any of **10 handcrafted Middle-earth scenes** from the top bar `Scenes` selector, or toggle **`Random`** mode to embark to a new realm every time you open a New Tab (with automatic non-repeating shuffle and adaptive UI color tokens).
 
 <table>
   <tr>
     <td width="33.3%" align="center">
       <img src="extension/assets/wallpapers/rivendell.jpg" alt="Rivendell Lord of the Rings 4K Chrome Theme Wallpaper" />
       <br />
-      <strong>🌿 Rivendell (Default)</strong><br />
-      <sub>Deep emerald forest valley, golden lanterns, and burnished antique gold accents matching the native Chrome theme.</sub>
+      <strong>🌿 1. Rivendell</strong><br />
+      <sub>Emerald forest valley, golden lanterns &amp; antique gold trim.</sub>
     </td>
     <td width="33.3%" align="center">
       <img src="extension/assets/wallpapers/gondor.jpg" alt="Gondor Minas Tirith Lord of the Rings 4K Chrome Theme Wallpaper" />
       <br />
-      <strong>🏰 Gondor</strong><br />
-      <sub>Moonlit white-stone terraces of Minas Tirith, distant beacon light, midnight sapphire glass, and silver-steel trim.</sub>
+      <strong>🏰 2. Gondor</strong><br />
+      <sub>Moonlit Minas Tirith terraces, beacon light &amp; midnight silver.</sub>
     </td>
     <td width="33.3%" align="center">
       <img src="extension/assets/wallpapers/mordor.jpg" alt="Mordor Mount Doom Lord of the Rings 4K Chrome Theme Wallpaper" />
       <br />
-      <strong>🔥 Mordor</strong><br />
-      <sub>Jagged obsidian peaks of Orodruin beneath ash clouds, molten amber-gold horizon glow, and volcanic charcoal panels.</sub>
+      <strong>🔥 3. Mordor</strong><br />
+      <sub>Jagged obsidian peaks of Orodruin &amp; molten amber horizon.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/shire.jpg" alt="The Shire Hobbiton Twilight LOTR Chrome Wallpaper" />
+      <br />
+      <strong>🏡 4. The Shire</strong><br />
+      <sub>Twilight Hobbiton hills, glowing round doors &amp; millpond bridge.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/lothlorien.jpg" alt="Lothlorien Caras Galadhon Mallorn Forest LOTR Wallpaper" />
+      <br />
+      <strong>✨ 5. Lothlórien</strong><br />
+      <sub>Silver-barked mallorns, golden leaves &amp; starlit walkways.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/argonath.jpg" alt="The Argonath Pillars of the Kings LOTR Wallpaper" />
+      <br />
+      <strong>🗿 6. The Argonath</strong><br />
+      <sub>Colossal stone kings guarding the misty river Anduin.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/rohan.jpg" alt="Edoras Meduseld Rohan LOTR Wallpaper" />
+      <br />
+      <strong>🐎 7. Edoras (Rohan)</strong><br />
+      <sub>Golden hall of Meduseld atop windswept Riddermark hills.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/moria.jpg" alt="Mines of Moria Khazad-dum LOTR Wallpaper" />
+      <br />
+      <strong>⛏️ 8. Mines of Moria</strong><br />
+      <sub>Colossal dwarven pillars, mithril shimmer &amp; deep forge glow.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/orthanc.jpg" alt="Isengard Tower of Orthanc LOTR Wallpaper" />
+      <br />
+      <strong>🖤 9. Isengard (Orthanc)</strong><br />
+      <sub>Obsidian spire rising from misty ringed stone beneath storm clouds.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <img src="extension/assets/wallpapers/grey_havens.jpg" alt="The Grey Havens Mithlond LOTR Wallpaper" width="48%" />
+      <br />
+      <strong>⛵ 10. Grey Havens (Mithlond)</strong><br />
+      <sub>Moonlit white-marble elven harbor &amp; swan-prowed ship on silver waters.</sub>
     </td>
   </tr>
 </table>
@@ -83,14 +131,20 @@ A 32-inch `3840×2160` monitor exposes every flaw in ordinary themes: tiny unrea
 
 ---
 
-## 🔮 Palantír Sky & Air Watch (Weather, UV & AQI)
+## 🔮 Palantír Sky & Air Watch (Today + Next 7 Days, UV & AQI)
 
 Stay aware of the skies outside your window without leaving Middle-earth. Powered by the free, privacy-friendly **[Open-Meteo](https://open-meteo.com/) Forecast & Air Quality APIs** (**no API key required**), the Palantír caches telemetry for 15 minutes so opening a new tab is instantaneous:
 
-* **Current Temperature & Atmospheric Conditions**: Live °C / °F toggle, *Feels Like*, *Humidity*, *Wind Speed*, and daily *High / Low*, paired with custom SVG sky icons and Tolkien-inspired weather lore (e.g., *Clear Skies over Rivendell*, *Drifting Clouds above Gondor*, *Rains across the Riddermark*).
+* **Today & Next 7 Days Toggle**: Switch instantly between **Today** (live temperature, *Feels Like*, *Humidity*, *Wind Speed*, *High / Low*, **UV Index**, and **US AQI**) and **Next 7 Days** (7-day outlook with daily High/Low, weather condition icons, max UV, and precipitation probability).
 * **UV Index Gauge**: Real-time UV readout with color-coded severity badge (`Low` → `Extreme`), progress bar, and thematic light guidance (*Gentle Light of Aman*, *Bright Glare of Anor*).
 * **Air Quality Index (US AQI)**: Live US AQI score alongside **PM2.5** and **PM10** (`µg/m³`) concentrations and air clarity lore (*Pure Shire Breeze*, *Haze of Isengard*, *Ash of Orodruin*).
-* **Flexible Location Selection**: Click the city badge in the top-right bar to use browser **Geolocation**, search any city worldwide via Open-Meteo Geocoding, or pick quick presets.
+* **Flexible Location & Units**: Toggle °C / °F anytime, use browser **Geolocation**, search any city worldwide via Open-Meteo Geocoding, or pick quick presets.
+
+<p align="center">
+  <img src="docs/screenshots/next-7-days-argonath.png" alt="Palantir Sky and Air Watch Next 7 Days weather forecast over The Argonath in Random mode" width="85%" />
+  <br />
+  <sub><em>Next 7 Days forecast view over The Argonath in Random Wallpaper mode.</em></sub>
+</p>
 
 ---
 
@@ -99,7 +153,7 @@ Stay aware of the skies outside your window without leaving Middle-earth. Powere
 * **Synced Chrome Bookmarks with Fantasy Icons**: Grants optional access to your real Chrome Bookmarks Bar via `chrome.bookmarks.getTree()`, pairing each link and folder with custom LOTR SVG iconography — **Elven Blades** (dev/code), **Scrolls** (mail/notes/calendar), **Palantír** (video/streams), **Compasses** (maps/wikis/weather), **Lanterns** (cloud/AI/design), **Rings** (general portals), and **Starred Archive Folders** with aligned popover menus. *(Includes curated fallback bookmarks if your bar is empty or when previewing standalone.)*
 * **Shire Reckoning Calendar & Clock**: Crisp 24-hour tabular clock paired with the current Gregorian date and traditional Hobbit calendar months (*Afteryule*, *Solmath*, *Rethe*, *Astron*, *Thrimidge*, *Forelithe*, *Afterlithe*, *Wedmath*, *Halimath*, *Winterfilth*, *Blotmath*, *Foreyule*).
 * **Palantír Web Search**: Direct URL detection (`example.com` or `https://...`) plus instant switching between **Google**, **DuckDuckGo**, and **Bing**.
-* **Traveler’s Chronicle**: Rotatable wisdom from Gandalf, Galadriel, Bilbo, Samwise, and Gimli, alongside a persistent **Errands & Field Notes** scratchpad saved locally.
+* **Traveler’s Chronicle**: **18 randomized Tolkien quotes** (randomized on each New Tab load and on every **Next Lore** click without back-to-back repeats), alongside a persistent **Errands & Field Notes** scratchpad saved locally.
 
 ---
 
@@ -173,7 +227,7 @@ chrome_theme_lord_of_the_ring/
 │   │   └── storage.js                  # chrome.storage.local + localStorage fallback
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
-│       └── wallpapers/                 # Rivendell, Gondor & Mordor 16:9 artworks
+│       └── wallpapers/                 # 10 Middle-earth 16:9 artworks (Rivendell, Shire, Gondor, etc.)
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots

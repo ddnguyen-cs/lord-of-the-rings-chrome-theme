@@ -572,6 +572,113 @@ body {
   text-overflow: ellipsis;
 }
 
+.weather-header-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Next 7 Days Forecast Grid */
+.week-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(8px, 0.8vw, 14px);
+}
+
+.week-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 8px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.week-day-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.week-day-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.week-day-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.week-day-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.week-day-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--accent-primary);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.week-day-cond {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+}
+
+.week-day-temps {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.week-temp-hi {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.week-temp-lo {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.week-day-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.week-meta-pill {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
 /* Palantír Weather Watch Layout */
 .weather-layout {
   display: grid;
@@ -911,11 +1018,19 @@ body {
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
+
+  .week-forecast-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
 }
 
 @media (max-width: 780px) {
   .weather-layout {
     grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
   }
 
   .above-bar {

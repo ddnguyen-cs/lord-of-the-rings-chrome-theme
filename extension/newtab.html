@@ -32,7 +32,16 @@
                 <button class="realm-btn" type="button" data-realm-choice="rivendell" aria-pressed="true">Rivendell</button>
                 <button class="realm-btn" type="button" data-realm-choice="gondor" aria-pressed="false">Gondor</button>
                 <button class="realm-btn" type="button" data-realm-choice="mordor" aria-pressed="false">Mordor</button>
+                <button class="realm-btn" type="button" data-realm-choice="random" aria-pressed="false" title="Randomize across all 10 Middle-earth wallpapers on every new tab">Random</button>
               </div>
+
+              <button class="pill-btn" type="button" id="scenePickerBtn" aria-expanded="false" title="Choose from 10 Middle-earth wallpapers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m7 15 3.5-3.5 3 3 2.5-2.5L19 15" />
+                </svg>
+                <span id="scenePickerLabel">Rivendell</span>
+              </button>
 
               <button class="pill-btn" type="button" id="unitToggleBtn" title="Toggle Celsius / Fahrenheit">
                 <span id="unitLabel">°C</span>
@@ -113,10 +122,16 @@
               </svg>
               <h2 class="card-title">Palantír Sky &amp; Air Watch</h2>
             </div>
-            <span class="card-subtitle" id="weatherUpdated">Consulting the skies...</span>
+            <div class="weather-header-right">
+              <div class="realm-switcher" role="group" aria-label="Weather Forecast Range">
+                <button class="realm-btn" type="button" data-weather-view="today" aria-pressed="true">Today</button>
+                <button class="realm-btn" type="button" data-weather-view="week" aria-pressed="false">Next 7 Days</button>
+              </div>
+              <span class="card-subtitle" id="weatherUpdated">Consulting the skies...</span>
+            </div>
           </div>
 
-          <div class="weather-layout">
+          <div class="weather-layout" id="weatherTodayView">
             <div class="weather-primary">
               <div class="weather-hero-row">
                 <div class="temp-block">
@@ -190,6 +205,9 @@
               </div>
             </div>
           </div>
+
+          <!-- Next 7 Days Forecast View -->
+          <div class="week-forecast-grid" id="weatherWeekView" hidden></div>
         </section>
 
         <!-- Traveler's Ledger & Lore -->
@@ -226,6 +244,9 @@
 
     <!-- Shared Floating Popover for Bookmark Folders / Overflow -->
     <div class="bm-popover" id="bookmarkPopover" hidden role="menu"></div>
+
+    <!-- Floating Popover for 10 Middle-earth Wallpaper Scenes -->
+    <div class="bm-popover" id="scenePopover" hidden role="menu"></div>
 
     <!-- City Picker Modal -->
     <div class="modal-backdrop" id="cityModal" hidden role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">

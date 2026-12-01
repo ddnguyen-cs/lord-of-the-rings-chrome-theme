@@ -28,6 +28,18 @@ const LORE_QUOTES = [
   { text: "“There is some good in this world, and it’s worth fighting for.”", author: "— Samwise Gamgee" },
   { text: "“Faithless is he that says farewell when the road darkens.”", author: "— Gimli, son of Glóin" },
   { text: "“The wide world is all about you: you can fence yourselves in, but you cannot for ever fence it out.”", author: "— Gildor Inglorion" },
+  { text: "“Courage is found in unlikely places.”", author: "— Gildor Inglorion" },
+  { text: "“It is a dangerous business, Frodo, going out your door. You step onto the road, and if you don’t keep your feet, there’s no knowing where you might be swept off to.”", author: "— Bilbo Baggins" },
+  { text: "“I will not say: do not weep; for not all tears are an evil.”", author: "— Gandalf the White" },
+  { text: "“Deeds will not be less valiant because they are unpraised.”", author: "— Aragorn, son of Arathorn" },
+  { text: "“I do not love the bright sword for its sharpness, nor the arrow for its swiftness, nor the warrior for his glory. I love only that which they defend.”", author: "— Faramir of Gondor" },
+  { text: "“Oft hope is born when all is forlorn.”", author: "— Legolas Greenleaf" },
+  { text: "“The world is indeed full of peril, and in it there are many dark places; but still there is much that is fair.”", author: "— Haldir of Lothlórien" },
+  { text: "“Little by little, one travels far.”", author: "— J.R.R. Tolkien" },
+  { text: "“In sorrow we must go, but not in despair. Behold! We are not bound for ever to the circles of the world, and beyond them is more than memory.”", author: "— Aragorn" },
+  { text: "“The burned hand teaches best. After that advice about fire goes to the heart.”", author: "— Gandalf" },
+  { text: "“Home is behind, the world ahead, and there are many paths to tread through shadows to the edge of night.”", author: "— Pippin’s Walking Song" },
+  { text: "“True courage is about knowing not when to take a life, but when to spare one.”", author: "— Gandalf the Grey" },
 ];
 
 function initClock() {
@@ -100,7 +112,7 @@ async function initChronicle() {
   const nextQuoteBtn = document.getElementById("nextQuoteBtn");
   const notesArea = document.getElementById("chronicleNotes");
 
-  let idx = new Date().getDate() % LORE_QUOTES.length;
+  let idx = Math.floor(Math.random() * LORE_QUOTES.length);
   const renderQuote = () => {
     const q = LORE_QUOTES[idx];
     quoteText.textContent = q.text;
@@ -109,7 +121,12 @@ async function initChronicle() {
   renderQuote();
 
   nextQuoteBtn.addEventListener("click", () => {
-    idx = (idx + 1) % LORE_QUOTES.length;
+    if (LORE_QUOTES.length <= 1) return;
+    let nextIdx = idx;
+    while (nextIdx === idx) {
+      nextIdx = Math.floor(Math.random() * LORE_QUOTES.length);
+    }
+    idx = nextIdx;
     renderQuote();
   });
 
