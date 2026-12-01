@@ -240,7 +240,7 @@ chrome_theme_lord_of_the_ring/
 │   │   └── storage.js                  # chrome.storage.local + localStorage fallback
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
-│       └── wallpapers/                 # 11 Middle-earth 6880×3840 (6.8K) artworks
+│       └── wallpapers/                 # 11 Middle-earth 2560×1440 (1440p) fast-loading artworks
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots
