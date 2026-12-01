@@ -230,17 +230,17 @@ chrome_theme_lord_of_the_ring/
 │   ├── manifest.json                   # New Tab override, permissions & Open-Meteo hosts
 │   ├── newtab.html                     # Main New Tab structure
 │   ├── styles/
-│   │   ├── tokens.css                  # 4K fluid typography, alignment rails & 3 Realm palettes
-│   │   └── main.css                    # Crown bar, weather gauges, responsive breakpoints
+│   │   ├── tokens.css                  # 4K fluid typography, alignment rails & 5 Realm palettes
+│   │   └── main.css                    # Crown bar, weather gauges, Zen mode & breakpoints
 │   ├── scripts/
-│   │   ├── main.js                     # Clock, Shire calendar, search, lore quotes, starfield
-│   │   ├── weather.js                  # Open-Meteo Temp, UV Index, US AQI & city picker
+│   │   ├── main.js                     # Clock, Shire calendar, search, 18 lore quotes, Zen mode
+│   │   ├── weather.js                  # Open-Meteo Temp, Next 7 Days, UV, US AQI & city picker
 │   │   ├── bookmarks.js                # Chrome bookmarks sync, LOTR SVG icons & overflow guard
-│   │   ├── realms.js                   # Rivendell / Gondor / Mordor switcher
+│   │   ├── realms.js                   # 11-scene picker, Random mode & 5 palette switcher
 │   │   └── storage.js                  # chrome.storage.local + localStorage fallback
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
-│       └── wallpapers/                 # 11 Middle-earth 16:9 artworks (Rivendell, Isengard, Gondor, etc.)
+│       └── wallpapers/                 # 11 Middle-earth 6880×3840 (6.8K) artworks
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots
