@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Middle-earth: Rivendell 4K Theme",
+  "version": "1.0.0",
+  "description": "Lord of the Rings inspired Rivendell emerald & burnished gold Chrome theme with seamless 4K-ready toolbar, tab strip, and bookmark bar alignment.",
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame_inactive.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_tab_background": "images/theme_tab_background.png",
+      "theme_ntp_background": "images/theme_ntp_background.jpg"
+    },
+    "colors": {
+      "frame": [9, 18, 14],
+      "frame_inactive": [12, 19, 16],
+      "toolbar": [18, 35, 28],
+      "tab_text": [242, 230, 196],
+      "tab_background_text": [176, 194, 181],
+      "bookmark_text": [232, 218, 180],
+      "omnibox_background": [11, 21, 17],
+      "omnibox_text": [244, 236, 214],
+      "toolbar_button_icon": [216, 181, 78],
+      "ntp_background": [9, 18, 14],
+      "ntp_text": [237, 228, 211],
+      "ntp_link": [216, 181, 78],
+      "ntp_header": [18, 35, 28]
+    },
+    "tints": {
+      "buttons": [0.12, 0.55, 0.68],
+      "frame": [-1, -1, -1],
+      "frame_inactive": [-1, -1, 0.45],
+      "background_tab": [-1, -1, -1]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat",
+      "ntp_logo_alternate": 0
+    }
+  }
+}

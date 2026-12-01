@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Middle-earth Chronicles — Design Tokens & 4K / Alignment System
+   Optimized for 32-inch 4K (3840x2160) down to compact split windows
+   ========================================================================== */
+
+:root {
+  /* Fluid root typography tuned for 32" 4K (100%–150% DPI) and narrow resize */
+  font-size: clamp(14px, 0.36vw + 10.5px, 21px);
+
+  /* Shared Horizontal Alignment Rail: keeps above bar, bookmark bar, and grid locked */
+  --rail-max: 2160px;
+  --rail-margin: clamp(14px, 2.4vw, 52px);
+  --rail-pad-x: clamp(14px, 1.35vw, 28px);
+  --bar-gap: clamp(8px, 0.7vw, 14px);
+  --grid-gap: clamp(14px, 1.25vw, 26px);
+
+  /* Typography */
+  --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Borders */
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+
+  /* Default Realm: Rivendell (Emerald & Burnished Gold) */
+  --bg-deep: #08120e;
+  --surface-1: rgba(12, 25, 20, 0.78);
+  --surface-2: rgba(17, 34, 27, 0.86);
+  --surface-hover: rgba(28, 54, 43, 0.92);
+  --surface-popover: rgba(10, 22, 18, 0.96);
+
+  --border-subtle: rgba(212, 175, 55, 0.24);
+  --border-strong: rgba(212, 175, 55, 0.56);
+  --border-inner: rgba(255, 244, 214, 0.08);
+
+  --accent-primary: #d4af37;
+  --accent-bright: #f2d57a;
+  --accent-soft: rgba(212, 175, 55, 0.16);
+  --accent-glow: rgba(212, 175, 55, 0.28);
+
+  --text-primary: #f2ead9;
+  --text-secondary: #c2cebe;
+  --text-muted: #8fa396;
+
+  --backdrop-overlay: linear-gradient(
+    180deg,
+    rgba(6, 14, 11, 0.76) 0%,
+    rgba(7, 16, 12, 0.52) 45%,
+    rgba(5, 11, 9, 0.82) 100%
+  );
+  --wallpaper-url: url("../assets/wallpapers/rivendell.jpg");
+
+  /* Semantic Telemetry Colors */
+  --status-good: #58c98b;
+  --status-moderate: #e3b341;
+  --status-high: #e67e36;
+  --status-very-high: #d94c4c;
+  --status-extreme: #b55be6;
+}
+
+/* Realm: Gondor (Midnight Sapphire & Silver-Gold) */
+[data-realm="gondor"] {
+  --bg-deep: #070d18;
+  --surface-1: rgba(11, 19, 34, 0.78);
+  --surface-2: rgba(16, 28, 48, 0.86);
+  --surface-hover: rgba(28, 47, 78, 0.92);
+  --surface-popover: rgba(10, 17, 31, 0.96);
+
+  --border-subtle: rgba(182, 203, 232, 0.28);
+  --border-strong: rgba(212, 226, 247, 0.58);
+  --border-inner: rgba(220, 235, 255, 0.09);
+
+  --accent-primary: #c9d8ec;
+  --accent-bright: #eef5ff;
+  --accent-soft: rgba(182, 203, 232, 0.16);
+  --accent-glow: rgba(182, 203, 232, 0.26);
+
+  --text-primary: #eef3fa;
+  --text-secondary: #bccae0;
+  --text-muted: #8496b2;
+
+  --backdrop-overlay: linear-gradient(
+    180deg,
+    rgba(6, 11, 22, 0.76) 0%,
+    rgba(8, 15, 29, 0.48) 45%,
+    rgba(5, 9, 18, 0.84) 100%
+  );
+  --wallpaper-url: url("../assets/wallpapers/gondor.jpg");
+}
+
+/* Realm: Mordor (Obsidian Slate & Molten Amber) */
+[data-realm="mordor"] {
+  --bg-deep: #0e0908;
+  --surface-1: rgba(22, 15, 14, 0.80);
+  --surface-2: rgba(33, 21, 19, 0.88);
+  --surface-hover: rgba(54, 32, 26, 0.92);
+  --surface-popover: rgba(19, 13, 12, 0.97);
+
+  --border-subtle: rgba(230, 126, 48, 0.28);
+  --border-strong: rgba(246, 166, 76, 0.60);
+  --border-inner: rgba(255, 200, 140, 0.08);
+
+  --accent-primary: #e8913a;
+  --accent-bright: #ffbe6b;
+  --accent-soft: rgba(232, 145, 58, 0.17);
+  --accent-glow: rgba(232, 108, 36, 0.30);
+
+  --text-primary: #f5e6d8;
+  --text-secondary: #cfb9aa;
+  --text-muted: #987e71;
+
+  --backdrop-overlay: linear-gradient(
+    180deg,
+    rgba(12, 8, 7, 0.78) 0%,
+    rgba(16, 10, 9, 0.50) 45%,
+    rgba(9, 6, 5, 0.86) 100%
+  );
+  --wallpaper-url: url("../assets/wallpapers/mordor.jpg");
+}

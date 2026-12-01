@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Middle-earth Chronicles — 4K LOTR New Tab",
+  "version": "1.0.0",
+  "description": "Lord of the Rings inspired 4K 32-inch New Tab page with aligned fantasy bookmark bar, custom LOTR icons, and live Weather (Temp, UV, AQI).",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "favicon"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://air-quality-api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ]
+}
