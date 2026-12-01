@@ -232,6 +232,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initBookmarks();
   initWeather();
   initChronicle();
-  initStarfield();
   initZenMode();
+
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(initStarfield, { timeout: 250 });
+  } else {
+    setTimeout(initStarfield, 120);
+  }
 });

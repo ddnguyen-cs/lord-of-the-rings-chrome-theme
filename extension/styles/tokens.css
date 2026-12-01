@@ -50,7 +50,7 @@
     rgba(7, 16, 12, 0.52) 45%,
     rgba(5, 11, 9, 0.82) 100%
   );
-  --wallpaper-url: url("../assets/wallpapers/rivendell.jpg");
+  --wallpaper-url: none;
 
   /* Semantic Telemetry Colors */
   --status-good: #58c98b;
@@ -87,7 +87,6 @@
     rgba(8, 15, 29, 0.48) 45%,
     rgba(5, 9, 18, 0.84) 100%
   );
-  --wallpaper-url: url("../assets/wallpapers/gondor.jpg");
 }
 
 /* Realm: Mordor (Obsidian Slate & Molten Amber) */
@@ -117,7 +116,6 @@
     rgba(16, 10, 9, 0.50) 45%,
     rgba(9, 6, 5, 0.86) 100%
   );
-  --wallpaper-url: url("../assets/wallpapers/mordor.jpg");
 }
 
 /* Realm: Isengard (Obsidian Steel & Forge Glow) */
@@ -147,7 +145,6 @@
     rgba(10, 15, 20, 0.48) 45%,
     rgba(6, 9, 13, 0.85) 100%
   );
-  --wallpaper-url: url("../assets/wallpapers/isengard.jpg");
 }
 
 /* Realm: The Shire & Lothlórien (Warm Woodland & Honey Gold) */
@@ -177,5 +174,4 @@
     rgba(13, 19, 10, 0.46) 45%,
     rgba(8, 11, 6, 0.82) 100%
   );
-  --wallpaper-url: url("../assets/wallpapers/shire.jpg");
 }

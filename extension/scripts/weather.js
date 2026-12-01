@@ -4,7 +4,25 @@ const CACHE_KEY = "weather_cache_v2";
 const LOCATION_KEY = "weather_location_v1";
 const UNIT_KEY = "weather_unit_v1";
 const VIEW_KEY = "weather_view_v1";
+const WEATHER_BOOT_KEY = "me_weather_boot_v1";
 const CACHE_TTL_MS = 15 * 60 * 1000;
+
+function readWeatherBoot() {
+  try {
+    const raw = localStorage.getItem(WEATHER_BOOT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeWeatherBoot(payload) {
+  try {
+    localStorage.setItem(WEATHER_BOOT_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 const DEFAULT_LOCATION = {
   name: "Ho Chi Minh City",
@@ -284,10 +302,12 @@ function renderWeather(data, location, unit) {
 }
 
 export async function initWeather() {
-  let location = await getStore(LOCATION_KEY, DEFAULT_LOCATION);
-  let unit = await getStore(UNIT_KEY, "C");
-  let view = applyWeatherView(await getStore(VIEW_KEY, "today"));
-  let latestData = null;
+  // Synchronous instant paint from localStorage mirror if available
+  const bootMirror = readWeatherBoot();
+  let location = bootMirror?.location || DEFAULT_LOCATION;
+  let unit = bootMirror?.unit || "C";
+  let view = applyWeatherView(bootMirror?.view || "today");
+  let latestData = bootMirror?.data || null;
 
   const unitLabelEl = document.getElementById("unitLabel");
   const unitToggleBtn = document.getElementById("unitToggleBtn");
@@ -301,10 +321,20 @@ export async function initWeather() {
   const useGeoBtn = document.getElementById("useGeolocationBtn");
 
   unitLabelEl.textContent = `°${unit}`;
+  if (latestData) {
+    renderWeather(latestData, location, unit);
+  }
+
+  // Reconcile with chrome.storage.local asynchronously
+  location = await getStore(LOCATION_KEY, location);
+  unit = await getStore(UNIT_KEY, unit);
+  view = applyWeatherView(await getStore(VIEW_KEY, view));
+  unitLabelEl.textContent = `°${unit}`;
 
   document.querySelectorAll("[data-weather-view]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       view = applyWeatherView(btn.getAttribute("data-weather-view"));
+      writeWeatherBoot({ location, unit, view, data: latestData });
       await setStore(VIEW_KEY, view);
     });
   });
@@ -312,7 +342,7 @@ export async function initWeather() {
   async function loadWeather(forceRefresh = false) {
     const updatedEl = document.getElementById("weatherUpdated");
     try {
-      const cached = await getStore(CACHE_KEY, null);
+      const cached = await getStore(CACHE_KEY, latestData);
       const isFresh =
         !forceRefresh &&
         cached &&
@@ -322,25 +352,29 @@ export async function initWeather() {
 
       if (isFresh) {
         latestData = cached;
+        writeWeatherBoot({ location, unit, view, data: latestData });
         renderWeather(latestData, location, unit);
         return;
       }
 
-      updatedEl.textContent = "Consulting Open-Meteo...";
+      if (!latestData) updatedEl.textContent = "Consulting Open-Meteo...";
       latestData = await fetchOpenMeteo(location.lat, location.lon);
+      writeWeatherBoot({ location, unit, view, data: latestData });
       await setStore(CACHE_KEY, latestData);
       renderWeather(latestData, location, unit);
     } catch (err) {
       if (latestData) {
         renderWeather(latestData, location, unit);
+      } else {
+        updatedEl.textContent = "Offline — unable to reach Palantír skies";
       }
-      updatedEl.textContent = "Offline — unable to reach Palantír skies";
     }
   }
 
   unitToggleBtn.addEventListener("click", async () => {
     unit = unit === "C" ? "F" : "C";
     unitLabelEl.textContent = `°${unit}`;
+    writeWeatherBoot({ location, unit, view, data: latestData });
     await setStore(UNIT_KEY, unit);
     if (latestData) renderWeather(latestData, location, unit);
   });

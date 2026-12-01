@@ -25,9 +25,21 @@ const SCENE_MAP = new Map(SCENES.map((s) => [s.id, s]));
 const MODE_KEY = "wallpaper_mode_v1";
 const SCENE_KEY = "wallpaper_scene_v1";
 const LAST_RANDOM_KEY = "wallpaper_last_random_v1";
+const BOOT_KEY = "me_boot_v1";
 
 let activeMode = "fixed";
 let currentScene = SCENES[0];
+
+function writeBootMirror(mode, sceneId, lastRandom = sceneId) {
+  try {
+    localStorage.setItem(
+      BOOT_KEY,
+      JSON.stringify({ mode, sceneId, lastRandom })
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 function pickRandomScene(excludeId) {
   const pool = SCENES.filter((s) => s.id !== excludeId);
@@ -41,10 +53,10 @@ export function applyScene(sceneId, mode) {
   activeMode = mode;
 
   document.documentElement.setAttribute("data-realm", scene.palette);
-  document.documentElement.style.setProperty(
-    "--wallpaper-url",
-    `url("../assets/wallpapers/${scene.file}")`
-  );
+  const nextUrl = `url("../assets/wallpapers/${scene.file}")`;
+  if (document.documentElement.style.getPropertyValue("--wallpaper-url") !== nextUrl) {
+    document.documentElement.style.setProperty("--wallpaper-url", nextUrl);
+  }
 
   const buttons = document.querySelectorAll("[data-realm-choice]");
   buttons.forEach((btn) => {
@@ -68,6 +80,7 @@ export function applyScene(sceneId, mode) {
 
 export async function shuffleNextScene() {
   const chosen = pickRandomScene(currentScene.id);
+  writeBootMirror(activeMode, chosen.id, chosen.id);
   await setStore(LAST_RANDOM_KEY, chosen.id);
   if (activeMode !== "random") {
     await setStore(SCENE_KEY, chosen.id);
@@ -76,17 +89,27 @@ export async function shuffleNextScene() {
 }
 
 export async function initRealms() {
-  activeMode = await getStore(MODE_KEY, "fixed");
-  let activeSceneId = await getStore(SCENE_KEY, "rivendell");
+  const boot = window.__ME_BOOT__;
+  if (boot && boot.fromCache) {
+    activeMode = boot.mode;
+    applyScene(boot.sceneId, activeMode);
+    if (activeMode === "random") {
+      setStore(LAST_RANDOM_KEY, boot.sceneId);
+    }
+  } else {
+    activeMode = await getStore(MODE_KEY, "fixed");
+    let activeSceneId = await getStore(SCENE_KEY, "rivendell");
 
-  if (activeMode === "random") {
-    const lastId = await getStore(LAST_RANDOM_KEY, "");
-    const chosen = pickRandomScene(lastId);
-    activeSceneId = chosen.id;
-    await setStore(LAST_RANDOM_KEY, chosen.id);
+    if (activeMode === "random") {
+      const lastId = await getStore(LAST_RANDOM_KEY, "");
+      const chosen = pickRandomScene(lastId);
+      activeSceneId = chosen.id;
+      await setStore(LAST_RANDOM_KEY, chosen.id);
+    }
+
+    writeBootMirror(activeMode, activeSceneId, activeSceneId);
+    applyScene(activeSceneId, activeMode);
   }
-
-  applyScene(activeSceneId, activeMode);
 
   const sceneBtn = document.getElementById("scenePickerBtn");
   const scenePopover = document.getElementById("scenePopover");
@@ -114,6 +137,7 @@ export async function initRealms() {
     shuffleItem.addEventListener("click", async () => {
       activeMode = "random";
       const chosen = pickRandomScene(currentScene.id);
+      writeBootMirror("random", chosen.id, chosen.id);
       await setStore(MODE_KEY, "random");
       await setStore(LAST_RANDOM_KEY, chosen.id);
       applyScene(chosen.id, activeMode);
@@ -129,6 +153,7 @@ export async function initRealms() {
       btn.textContent = `${isCurrent ? "◆ " : ""}${idx + 1}. ${scene.name}`;
       btn.addEventListener("click", async () => {
         activeMode = "fixed";
+        writeBootMirror("fixed", scene.id, scene.id);
         await setStore(MODE_KEY, "fixed");
         await setStore(SCENE_KEY, scene.id);
         applyScene(scene.id, activeMode);
@@ -169,11 +194,13 @@ export async function initRealms() {
       if (choice === "random") {
         activeMode = "random";
         const chosen = pickRandomScene(currentScene.id);
+        writeBootMirror("random", chosen.id, chosen.id);
         await setStore(MODE_KEY, "random");
         await setStore(LAST_RANDOM_KEY, chosen.id);
         applyScene(chosen.id, activeMode);
       } else {
         activeMode = "fixed";
+        writeBootMirror("fixed", choice, choice);
         await setStore(MODE_KEY, "fixed");
         await setStore(SCENE_KEY, choice);
         applyScene(choice, activeMode);

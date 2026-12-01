@@ -140,13 +140,14 @@ body {
   position: relative;
   width: 100%;
   background: var(--surface-1);
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 var(--border-inner);
+  contain: layout style;
   /* Allow dropdown popovers from bookmark folders to extend cleanly */
   overflow: visible;
 }
@@ -497,7 +498,7 @@ body {
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -578,11 +579,12 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: clamp(16px, 1.5vw, 28px);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
   box-shadow:
     0 14px 38px rgba(0, 0, 0, 0.42),
     inset 0 1px 0 var(--border-inner);
+  contain: layout style;
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 1.2vw, 22px);
