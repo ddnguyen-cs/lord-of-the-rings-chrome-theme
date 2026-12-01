@@ -2,14 +2,15 @@ import { getStore, setStore } from "./storage.js";
 
 export const SCENES = [
   { id: "rivendell", name: "Rivendell", file: "rivendell.jpg", palette: "rivendell" },
-  { id: "gondor", name: "Gondor", file: "gondor.jpg", palette: "gondor" },
-  { id: "mordor", name: "Mordor", file: "mordor.jpg", palette: "mordor" },
-  { id: "shire", name: "The Shire", file: "shire.jpg", palette: "rivendell" },
-  { id: "lothlorien", name: "Lothlórien", file: "lothlorien.jpg", palette: "rivendell" },
+  { id: "gondor", name: "Minas Tirith (Gondor)", file: "gondor.jpg", palette: "gondor" },
+  { id: "isengard", name: "Isengard (Ring & Forges)", file: "isengard.jpg", palette: "isengard" },
+  { id: "mordor", name: "Mordor (Mount Doom)", file: "mordor.jpg", palette: "mordor" },
+  { id: "shire", name: "The Shire", file: "shire.jpg", palette: "shire" },
+  { id: "lothlorien", name: "Lothlórien", file: "lothlorien.jpg", palette: "shire" },
   { id: "argonath", name: "The Argonath", file: "argonath.jpg", palette: "gondor" },
-  { id: "rohan", name: "Edoras (Rohan)", file: "rohan.jpg", palette: "rivendell" },
+  { id: "rohan", name: "Edoras (Rohan)", file: "rohan.jpg", palette: "shire" },
   { id: "moria", name: "Mines of Moria", file: "moria.jpg", palette: "mordor" },
-  { id: "orthanc", name: "Isengard (Orthanc)", file: "orthanc.jpg", palette: "gondor" },
+  { id: "orthanc", name: "Orthanc Spire", file: "orthanc.jpg", palette: "isengard" },
   { id: "grey_havens", name: "Grey Havens", file: "grey_havens.jpg", palette: "gondor" },
 ];
 
@@ -17,6 +18,9 @@ const SCENE_MAP = new Map(SCENES.map((s) => [s.id, s]));
 const MODE_KEY = "wallpaper_mode_v1";
 const SCENE_KEY = "wallpaper_scene_v1";
 const LAST_RANDOM_KEY = "wallpaper_last_random_v1";
+
+let activeMode = "fixed";
+let currentScene = SCENES[0];
 
 function pickRandomScene(excludeId) {
   const pool = SCENES.filter((s) => s.id !== excludeId);
@@ -26,6 +30,9 @@ function pickRandomScene(excludeId) {
 
 export function applyScene(sceneId, mode) {
   const scene = SCENE_MAP.get(sceneId) || SCENES[0];
+  currentScene = scene;
+  activeMode = mode;
+
   document.documentElement.setAttribute("data-realm", scene.palette);
   document.documentElement.style.setProperty(
     "--wallpaper-url",
@@ -43,21 +50,36 @@ export function applyScene(sceneId, mode) {
   if (sceneLabel) {
     sceneLabel.textContent = mode === "random" ? `Random: ${scene.name}` : scene.name;
   }
+
+  const zenSceneName = document.getElementById("zenSceneName");
+  if (zenSceneName) {
+    zenSceneName.textContent = scene.name;
+  }
+
   return scene;
 }
 
+export async function shuffleNextScene() {
+  const chosen = pickRandomScene(currentScene.id);
+  await setStore(LAST_RANDOM_KEY, chosen.id);
+  if (activeMode !== "random") {
+    await setStore(SCENE_KEY, chosen.id);
+  }
+  return applyScene(chosen.id, activeMode);
+}
+
 export async function initRealms() {
-  let mode = await getStore(MODE_KEY, "fixed");
+  activeMode = await getStore(MODE_KEY, "fixed");
   let activeSceneId = await getStore(SCENE_KEY, "rivendell");
 
-  if (mode === "random") {
+  if (activeMode === "random") {
     const lastId = await getStore(LAST_RANDOM_KEY, "");
     const chosen = pickRandomScene(lastId);
     activeSceneId = chosen.id;
     await setStore(LAST_RANDOM_KEY, chosen.id);
   }
 
-  let currentScene = applyScene(activeSceneId, mode);
+  applyScene(activeSceneId, activeMode);
 
   const sceneBtn = document.getElementById("scenePickerBtn");
   const scenePopover = document.getElementById("scenePopover");
@@ -81,13 +103,13 @@ export async function initRealms() {
     const shuffleItem = document.createElement("button");
     shuffleItem.type = "button";
     shuffleItem.className = "bm-popover-item";
-    shuffleItem.textContent = `✦ Random on New Tab (${mode === "random" ? "Active" : "Enable"})`;
+    shuffleItem.textContent = `✦ Random on New Tab (${activeMode === "random" ? "Active" : "Enable"})`;
     shuffleItem.addEventListener("click", async () => {
-      mode = "random";
+      activeMode = "random";
       const chosen = pickRandomScene(currentScene.id);
       await setStore(MODE_KEY, "random");
       await setStore(LAST_RANDOM_KEY, chosen.id);
-      currentScene = applyScene(chosen.id, mode);
+      applyScene(chosen.id, activeMode);
       closeScenePopover();
     });
     scenePopover.appendChild(shuffleItem);
@@ -99,10 +121,10 @@ export async function initRealms() {
       const isCurrent = scene.id === currentScene.id;
       btn.textContent = `${isCurrent ? "◆ " : ""}${idx + 1}. ${scene.name}`;
       btn.addEventListener("click", async () => {
-        mode = "fixed";
+        activeMode = "fixed";
         await setStore(MODE_KEY, "fixed");
         await setStore(SCENE_KEY, scene.id);
-        currentScene = applyScene(scene.id, mode);
+        applyScene(scene.id, activeMode);
         closeScenePopover();
       });
       scenePopover.appendChild(btn);
@@ -138,16 +160,16 @@ export async function initRealms() {
     btn.addEventListener("click", async () => {
       const choice = btn.getAttribute("data-realm-choice");
       if (choice === "random") {
-        mode = "random";
+        activeMode = "random";
         const chosen = pickRandomScene(currentScene.id);
         await setStore(MODE_KEY, "random");
         await setStore(LAST_RANDOM_KEY, chosen.id);
-        currentScene = applyScene(chosen.id, mode);
+        applyScene(chosen.id, activeMode);
       } else {
-        mode = "fixed";
+        activeMode = "fixed";
         await setStore(MODE_KEY, "fixed");
         await setStore(SCENE_KEY, choice);
-        currentScene = applyScene(choice, mode);
+        applyScene(choice, activeMode);
       }
       closeScenePopover();
     });

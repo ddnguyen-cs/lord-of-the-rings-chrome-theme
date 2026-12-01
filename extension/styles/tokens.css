@@ -119,3 +119,63 @@
   );
   --wallpaper-url: url("../assets/wallpapers/mordor.jpg");
 }
+
+/* Realm: Isengard (Obsidian Steel & Forge Glow) */
+[data-realm="isengard"] {
+  --bg-deep: #090d11;
+  --surface-1: rgba(14, 20, 27, 0.80);
+  --surface-2: rgba(20, 29, 38, 0.88);
+  --surface-hover: rgba(33, 47, 61, 0.92);
+  --surface-popover: rgba(12, 17, 23, 0.97);
+
+  --border-subtle: rgba(154, 180, 201, 0.26);
+  --border-strong: rgba(214, 168, 102, 0.58);
+  --border-inner: rgba(210, 230, 245, 0.08);
+
+  --accent-primary: #a9c3d8;
+  --accent-bright: #e4eff8;
+  --accent-soft: rgba(169, 195, 216, 0.16);
+  --accent-glow: rgba(214, 168, 102, 0.26);
+
+  --text-primary: #edf2f7;
+  --text-secondary: #b7c6d4;
+  --text-muted: #7f91a3;
+
+  --backdrop-overlay: linear-gradient(
+    180deg,
+    rgba(8, 12, 16, 0.76) 0%,
+    rgba(10, 15, 20, 0.48) 45%,
+    rgba(6, 9, 13, 0.85) 100%
+  );
+  --wallpaper-url: url("../assets/wallpapers/isengard.jpg");
+}
+
+/* Realm: The Shire & Lothlórien (Warm Woodland & Honey Gold) */
+[data-realm="shire"] {
+  --bg-deep: #0c1209;
+  --surface-1: rgba(19, 28, 15, 0.79);
+  --surface-2: rgba(27, 39, 21, 0.87);
+  --surface-hover: rgba(42, 59, 32, 0.92);
+  --surface-popover: rgba(15, 23, 12, 0.96);
+
+  --border-subtle: rgba(224, 184, 92, 0.26);
+  --border-strong: rgba(240, 205, 118, 0.58);
+  --border-inner: rgba(255, 245, 210, 0.08);
+
+  --accent-primary: #e0b85c;
+  --accent-bright: #f7da8c;
+  --accent-soft: rgba(224, 184, 92, 0.17);
+  --accent-glow: rgba(224, 184, 92, 0.28);
+
+  --text-primary: #f5efe0;
+  --text-secondary: #ccd4bd;
+  --text-muted: #94a183;
+
+  --backdrop-overlay: linear-gradient(
+    180deg,
+    rgba(10, 15, 8, 0.74) 0%,
+    rgba(13, 19, 10, 0.46) 45%,
+    rgba(8, 11, 6, 0.82) 100%
+  );
+  --wallpaper-url: url("../assets/wallpapers/shire.jpg");
+}

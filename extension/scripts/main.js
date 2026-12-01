@@ -1,5 +1,5 @@
 import { getStore, setStore } from "./storage.js";
-import { initRealms } from "./realms.js";
+import { initRealms, shuffleNextScene } from "./realms.js";
 import { initWeather } from "./weather.js";
 import { initBookmarks } from "./bookmarks.js";
 
@@ -195,6 +195,36 @@ function initStarfield() {
   });
 }
 
+function initZenMode() {
+  const hideBtn = document.getElementById("hideUiBtn");
+  const showBtn = document.getElementById("showUiBtn");
+  const zenControls = document.getElementById("zenControls");
+  const zenNextBtn = document.getElementById("zenNextSceneBtn");
+
+  function setZen(enabled) {
+    document.documentElement.setAttribute("data-zen", String(enabled));
+    if (zenControls) zenControls.hidden = !enabled;
+  }
+
+  hideBtn?.addEventListener("click", () => setZen(true));
+  showBtn?.addEventListener("click", () => setZen(false));
+  zenNextBtn?.addEventListener("click", async () => {
+    await shuffleNextScene();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    if (e.key === "h" || e.key === "H") {
+      const current = document.documentElement.getAttribute("data-zen") === "true";
+      setZen(!current);
+    } else if (e.key === "Escape" && document.documentElement.getAttribute("data-zen") === "true") {
+      setZen(false);
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initClock();
   initSearch();
@@ -203,4 +233,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initWeather();
   initChronicle();
   initStarfield();
+  initZenMode();
 });

@@ -29,13 +29,15 @@ Under Google Chrome’s extension architecture, a single `manifest.json` cannot 
 | Artifact | Directory | What It Transforms |
 | :--- | :--- | :--- |
 | **Native Chrome Theme** | [`theme/`](theme/) | Window frame, active & inactive tabs, omnibox, native bookmark bar colors/tints, and seamless horizontally-tileable Elvish filigree textures (`theme_frame`, `theme_tab_background`, `theme_toolbar`). |
-| **Middle-earth New Tab Extension** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **3 switchable realms**, **Palantír Sky & Air Watch** (Temp, UV, AQI), **Fantasy Bookmark Bar** synced with Chrome bookmarks, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
+| **Middle-earth New Tab Extension** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **5 color palettes &amp; 11 Middle-earth scenes**, **Hide/Show UI Zen Mode**, **Palantír Sky &amp; Air Watch** (Today + Next 7 Days, UV, AQI), **Fantasy Bookmark Bar**, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
 
 ---
 
-## 🏰 10 Middle-earth Wallpapers & Random-on-New-Tab Mode
+## 🏰 11 Middle-earth Wallpapers, 5 Palettes &amp; Zen Wallpaper Mode
 
-Switch palettes instantly (`Rivendell`, `Gondor`, `Mordor`), pick any of **10 handcrafted Middle-earth scenes** from the top bar `Scenes` selector, or toggle **`Random`** mode to embark to a new realm every time you open a New Tab (with automatic non-repeating shuffle and adaptive UI color tokens).
+Switch realms instantly (`Rivendell`, `Minas Tirith`, `Isengard`, `Mordor`), pick any of **11 handcrafted Middle-earth scenes** from the top bar scene selector, or toggle **`Random`** mode to embark to a new realm every time you open a New Tab (with automatic non-repeating shuffle and 5 adaptive UI color palettes: *Rivendell*, *Gondor*, *Isengard*, *Mordor*, *Shire*).
+
+* **Hide / Show UI (Zen Wallpaper Mode)**: Click **`Hide UI`** in the top bar (or press **`H`**) to smoothly fade away all panels and dark overlays so you can admire the raw wallpaper unobstructed. Hover the subtle top-right pill to cycle **`Next Scene`** or click **`Show UI`** (or press **`H`** / **`Esc`**) to restore the dashboard.
 
 <table>
   <tr>
@@ -92,18 +94,29 @@ Switch palettes instantly (`Rivendell`, `Gondor`, `Mordor`), pick any of **10 ha
       <sub>Colossal dwarven pillars, mithril shimmer &amp; deep forge glow.</sub>
     </td>
     <td width="33.3%" align="center">
-      <img src="extension/assets/wallpapers/orthanc.jpg" alt="Isengard Tower of Orthanc LOTR Wallpaper" />
+      <img src="extension/assets/wallpapers/orthanc.jpg" alt="Orthanc Spire Isengard LOTR Wallpaper" />
       <br />
-      <strong>🖤 9. Isengard (Orthanc)</strong><br />
+      <strong>🖤 9. Orthanc Spire</strong><br />
       <sub>Obsidian spire rising from misty ringed stone beneath storm clouds.</sub>
     </td>
   </tr>
   <tr>
-    <td colspan="3" align="center">
-      <img src="extension/assets/wallpapers/grey_havens.jpg" alt="The Grey Havens Mithlond LOTR Wallpaper" width="48%" />
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/grey_havens.jpg" alt="The Grey Havens Mithlond LOTR Wallpaper" />
       <br />
       <strong>⛵ 10. Grey Havens (Mithlond)</strong><br />
       <sub>Moonlit white-marble elven harbor &amp; swan-prowed ship on silver waters.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/isengard.jpg" alt="Isengard Ring and Forges LOTR Wallpaper" />
+      <br />
+      <strong>⚙️ 11. Isengard (Ring &amp; Forges)</strong><br />
+      <sub>Aerial Ring of Isengard misted over glowing subterranean war-forges.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <br />
+      <strong>👁️ Zen Mode (Hide / Show UI)</strong><br />
+      <sub>Press <code>H</code> or click <em>Hide UI</em> to clear all panels and admire the full artwork.</sub>
     </td>
   </tr>
 </table>
@@ -227,7 +240,7 @@ chrome_theme_lord_of_the_ring/
 │   │   └── storage.js                  # chrome.storage.local + localStorage fallback
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
-│       └── wallpapers/                 # 10 Middle-earth 16:9 artworks (Rivendell, Shire, Gondor, etc.)
+│       └── wallpapers/                 # 11 Middle-earth 16:9 artworks (Rivendell, Isengard, Gondor, etc.)
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots
