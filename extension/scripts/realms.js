@@ -2,15 +2,22 @@ import { getStore, setStore } from "./storage.js";
 
 export const SCENES = [
   { id: "rivendell", name: "Rivendell", file: "rivendell.jpg", palette: "rivendell" },
+  { id: "rivendell_sanctuary", name: "Rivendell (Elven Bridges)", file: "rivendell_sanctuary.jpg", palette: "rivendell" },
   { id: "gondor", name: "Minas Tirith (Gondor)", file: "gondor.jpg", palette: "gondor" },
+  { id: "minas_tirith_night", name: "Minas Tirith (Beacon Night)", file: "minas_tirith_night.jpg", palette: "gondor" },
+  { id: "minas_tirith_dawn", name: "Minas Tirith (Dawn)", file: "minas_tirith_dawn.jpg", palette: "shire" },
   { id: "isengard", name: "Isengard (Ring & Forges)", file: "isengard.jpg", palette: "isengard" },
+  { id: "orthanc", name: "Orthanc Spire", file: "orthanc.jpg", palette: "isengard" },
   { id: "mordor", name: "Mordor (Mount Doom)", file: "mordor.jpg", palette: "mordor" },
+  { id: "final_battle", name: "Final Battle (Black Gate)", file: "final_battle.jpg", palette: "mordor" },
+  { id: "pelennor_charge", name: "Charge of the Rohirrim", file: "pelennor_charge.jpg", palette: "shire" },
+  { id: "helms_deep", name: "Helm’s Deep (Hornburg)", file: "helms_deep.jpg", palette: "isengard" },
+  { id: "weathertop", name: "Weathertop (Amon Sûl)", file: "weathertop.jpg", palette: "gondor" },
   { id: "shire", name: "The Shire", file: "shire.jpg", palette: "shire" },
   { id: "lothlorien", name: "Lothlórien", file: "lothlorien.jpg", palette: "shire" },
   { id: "argonath", name: "The Argonath", file: "argonath.jpg", palette: "gondor" },
   { id: "rohan", name: "Edoras (Rohan)", file: "rohan.jpg", palette: "shire" },
   { id: "moria", name: "Mines of Moria", file: "moria.jpg", palette: "mordor" },
-  { id: "orthanc", name: "Orthanc Spire", file: "orthanc.jpg", palette: "isengard" },
   { id: "grey_havens", name: "Grey Havens", file: "grey_havens.jpg", palette: "gondor" },
 ];
 

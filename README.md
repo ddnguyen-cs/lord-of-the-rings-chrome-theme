@@ -29,13 +29,13 @@ Under Google Chrome’s extension architecture, a single `manifest.json` cannot 
 | Artifact | Directory | What It Transforms |
 | :--- | :--- | :--- |
 | **Native Chrome Theme** | [`theme/`](theme/) | Window frame, active & inactive tabs, omnibox, native bookmark bar colors/tints, and seamless horizontally-tileable Elvish filigree textures (`theme_frame`, `theme_tab_background`, `theme_toolbar`). |
-| **Middle-earth New Tab Extension** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **5 color palettes &amp; 11 Middle-earth scenes**, **Hide/Show UI Zen Mode**, **Palantír Sky &amp; Air Watch** (Today + Next 7 Days, UV, AQI), **Fantasy Bookmark Bar**, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
+| **Middle-earth New Tab Extension** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **5 color palettes &amp; 18 Middle-earth scenes**, **Hide/Show UI Zen Mode**, **Palantír Sky &amp; Air Watch** (Today + Next 7 Days, UV, AQI), **Fantasy Bookmark Bar**, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
 
 ---
 
-## 🏰 11 Middle-earth Wallpapers, 5 Palettes &amp; Zen Wallpaper Mode
+## 🏰 18 Middle-earth Wallpapers, 5 Palettes &amp; Zen Wallpaper Mode
 
-Switch realms instantly (`Rivendell`, `Minas Tirith`, `Isengard`, `Mordor`), pick any of **11 handcrafted Middle-earth scenes** from the top bar scene selector, or toggle **`Random`** mode to embark to a new realm every time you open a New Tab (with automatic non-repeating shuffle and 5 adaptive UI color palettes: *Rivendell*, *Gondor*, *Isengard*, *Mordor*, *Shire*).
+Switch realms instantly (`Rivendell`, `Minas Tirith`, `Isengard`, `Mordor`), pick any of **18 handcrafted Middle-earth scenes** (`2560×1440` – `2752×1536` fast-loading 2K+ artworks) from the top bar scene selector, or toggle **`Random`** mode to embark to a new realm every time you open a New Tab (with automatic non-repeating shuffle and 5 adaptive UI color palettes: *Rivendell*, *Gondor*, *Isengard*, *Mordor*, *Shire*).
 
 * **Hide / Show UI (Zen Wallpaper Mode)**: Click **`Hide UI`** in the top bar (or press **`H`**) to smoothly fade away all panels and dark overlays so you can admire the raw wallpaper unobstructed. Hover the subtle top-right pill to cycle **`Next Scene`** or click **`Show UI`** (or press **`H`** / **`Esc`**) to restore the dashboard.
 
@@ -114,9 +114,50 @@ Switch realms instantly (`Rivendell`, `Minas Tirith`, `Isengard`, `Mordor`), pic
       <sub>Aerial Ring of Isengard misted over glowing subterranean war-forges.</sub>
     </td>
     <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/rivendell_sanctuary.jpg" alt="Rivendell Elven Bridges Sanctuary LOTR Wallpaper" />
       <br />
-      <strong>👁️ Zen Mode (Hide / Show UI)</strong><br />
-      <sub>Press <code>H</code> or click <em>Hide UI</em> to clear all panels and admire the full artwork.</sub>
+      <strong>🌉 12. Rivendell (Elven Bridges)</strong><br />
+      <sub>Golden-lit elven pavilions spanning cascading waterfalls.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/minas_tirith_night.jpg" alt="Minas Tirith Beacon Night LOTR Wallpaper" />
+      <br />
+      <strong>🌙 13. Minas Tirith (Beacon Night)</strong><br />
+      <sub>Starlit White City beneath the distant flaming beacon.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/minas_tirith_dawn.jpg" alt="Minas Tirith Dawn LOTR Wallpaper" />
+      <br />
+      <strong>🌅 14. Minas Tirith (Dawn)</strong><br />
+      <sub>Golden sunrise breaking across Pelennor toward the White City.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/final_battle.jpg" alt="Final Battle Black Gate Morannon LOTR Wallpaper" />
+      <br />
+      <strong>⚔️ 15. Final Battle (Black Gate)</strong><br />
+      <sub>Armies of the West before the iron spires of Morannon.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/pelennor_charge.jpg" alt="Charge of the Rohirrim Pelennor Fields LOTR Wallpaper" />
+      <br />
+      <strong>🛡️ 16. Charge of the Rohirrim</strong><br />
+      <sub>Dawn riders overlooking Pelennor Fields &amp; Minas Tirith.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/helms_deep.jpg" alt="Helms Deep Hornburg Night Storm LOTR Wallpaper" />
+      <br />
+      <strong>🌩️ 17. Helm’s Deep (Hornburg)</strong><br />
+      <sub>Torch-lit Deeping Wall standing fast against the midnight storm.</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="extension/assets/wallpapers/weathertop.jpg" alt="Weathertop Amon Sul Watchtower LOTR Wallpaper" />
+      <br />
+      <strong>🔥 18. Weathertop (Amon Sûl)</strong><br />
+      <sub>Ancient watchtower ruins &amp; lone campfire under starry skies.</sub>
     </td>
   </tr>
 </table>
@@ -236,11 +277,11 @@ chrome_theme_lord_of_the_ring/
 │   │   ├── main.js                     # Clock, Shire calendar, search, 18 lore quotes, Zen mode
 │   │   ├── weather.js                  # Open-Meteo Temp, Next 7 Days, UV, US AQI & city picker
 │   │   ├── bookmarks.js                # Chrome bookmarks sync, LOTR SVG icons & overflow guard
-│   │   ├── realms.js                   # 11-scene picker, Random mode & 5 palette switcher
+│   │   ├── realms.js                   # 18-scene picker, Random mode & 5 palette switcher
 │   │   └── storage.js                  # chrome.storage.local + localStorage fallback
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
-│       └── wallpapers/                 # 11 Middle-earth 2560×1440 (1440p) fast-loading artworks
+│       └── wallpapers/                 # 18 Middle-earth 2K+ (1440p/2752×1536) fast-loading artworks
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots
