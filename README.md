@@ -217,7 +217,7 @@ Because both packages are distributed cleanly as unpacked Manifest V3 extensions
 
 1. **Download or clone this repository**:
    ```bash
-   git clone https://github.com/ddnguyen-cs/chrome_theme_lord_of_the_ring.git
+   git clone https://github.com/ddnguyen-cs/lord-of-the-rings-chrome-theme.git
    ```
    *(Or click **Code → Download ZIP** and extract it to a permanent folder on your computer.)*
 2. Open Google Chrome and navigate to **`chrome://extensions`**.
@@ -263,7 +263,7 @@ Yes! Both folders are independent. Load `theme/` alone if you only want the dark
 ## 📂 Scroll of the Repository
 
 ```text
-chrome_theme_lord_of_the_ring/
+lord-of-the-rings-chrome-theme/
 ├── theme/                              # Native Chrome Theme (Manifest V3)
 │   ├── manifest.json                   # Frame, tab, toolbar & bookmark bar colors/tints
 │   └── images/                         # Seamless 512px horizontal textures + fallback NTP art
