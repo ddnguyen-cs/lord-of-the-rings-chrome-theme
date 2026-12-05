@@ -137,42 +137,6 @@ async function initChronicle() {
   });
 }
 
-function initStarfield() {
-  const canvas = document.getElementById("starfield");
-  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  // Generate stars once and paint statically (no rAF loop) so GPU stays idle at 0%
-  const starSeeds = Array.from({ length: 72 }, () => ({
-    nx: Math.random(),
-    ny: Math.random() * 0.65,
-    r: 0.7 + Math.random() * 1.3,
-    alpha: 0.3 + Math.random() * 0.55,
-  }));
-
-  function renderStatic() {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-    ctx.clearRect(0, 0, width, height);
-    for (const s of starSeeds) {
-      ctx.fillStyle = `rgba(255, 244, 210, ${s.alpha.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(renderStatic, 120);
-  });
-  renderStatic();
-}
-
 function initZenMode() {
   const hideBtn = document.getElementById("hideUiBtn");
   const showBtn = document.getElementById("showUiBtn");
@@ -211,10 +175,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initWeather();
   initChronicle();
   initZenMode();
-
-  if (typeof requestIdleCallback === "function") {
-    requestIdleCallback(initStarfield, { timeout: 250 });
-  } else {
-    setTimeout(initStarfield, 120);
-  }
 });

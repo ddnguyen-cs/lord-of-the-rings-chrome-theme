@@ -222,47 +222,65 @@ export async function initBookmarks() {
     openPopover(overflowBtn, overflowNodes);
   });
 
+  let itemWidths = [];
+  let measuredFontSize = "";
+  let lastCutIndex = -1;
+  const gap = 6;
+  const overflowReserve = 96;
+
+  function measureWidths(fontSize) {
+    overflowWrap.hidden = true;
+    for (let i = 0; i < itemPairs.length; i++) {
+      itemPairs[i].el.hidden = false;
+    }
+    itemWidths = itemPairs.map(({ el }) => el.getBoundingClientRect().width);
+    measuredFontSize = fontSize;
+    lastCutIndex = -1;
+  }
+
   function relayout() {
     closePopover();
-    overflowWrap.hidden = true;
-    itemPairs.forEach(({ el }) => {
-      el.hidden = false;
-    });
+    if (itemPairs.length === 0) return;
 
-    const available = track.clientWidth;
-    if (available <= 0) return;
+    const currentFontSize = getComputedStyle(document.documentElement).fontSize;
+    if (itemWidths.length === 0 || currentFontSize !== measuredFontSize) {
+      measureWidths(currentFontSize);
+    }
 
-    const gap = 6;
-    let used = 0;
-    let cutIndex = itemPairs.length;
+    const fullWidth = overflowWrap.hidden
+      ? track.clientWidth
+      : track.clientWidth + overflowWrap.offsetWidth + 10;
+    if (fullWidth <= 0) return;
+
+    let totalWidth = 0;
+    for (let i = 0; i < itemWidths.length; i++) {
+      totalWidth += (i === 0 ? 0 : gap) + itemWidths[i];
+    }
+
+    let cutIndex = itemWidths.length;
+    if (totalWidth > fullWidth) {
+      const available = Math.max(0, fullWidth - overflowReserve);
+      let used = 0;
+      cutIndex = 0;
+      for (let i = 0; i < itemWidths.length; i++) {
+        const nextUsed = i === 0 ? itemWidths[i] : used + gap + itemWidths[i];
+        if (nextUsed > available) break;
+        used = nextUsed;
+        cutIndex = i + 1;
+      }
+    }
+
+    if (cutIndex === lastCutIndex) return;
+    lastCutIndex = cutIndex;
 
     for (let i = 0; i < itemPairs.length; i++) {
-      const w = itemPairs[i].el.getBoundingClientRect().width;
-      const nextUsed = i === 0 ? w : used + gap + w;
-      if (nextUsed > available) {
-        cutIndex = i;
-        break;
-      }
-      used = nextUsed;
+      itemPairs[i].el.hidden = i >= cutIndex;
     }
 
     if (cutIndex < itemPairs.length) {
-      overflowWrap.hidden = false;
-      overflowLabel.textContent = `Thêm (${itemPairs.length - cutIndex})`;
-
-      const trackAfterOverflow = track.clientWidth;
-      while (cutIndex > 0) {
-        const lastIdx = cutIndex - 1;
-        const lastRight = itemPairs[lastIdx].el.offsetLeft + itemPairs[lastIdx].el.offsetWidth;
-        if (lastRight <= trackAfterOverflow) break;
-        cutIndex--;
-      }
-
       overflowNodes = itemPairs.slice(cutIndex).map((p) => p.node);
-      for (let i = cutIndex; i < itemPairs.length; i++) {
-        itemPairs[i].el.hidden = true;
-      }
       overflowLabel.textContent = `Thêm (${overflowNodes.length})`;
+      overflowWrap.hidden = false;
     } else {
       overflowNodes = [];
       overflowWrap.hidden = true;
