@@ -46,26 +46,32 @@ function initClock() {
   const clockEl = document.getElementById("clockReadout");
   const gregEl = document.getElementById("gregorianDate");
   const shireEl = document.getElementById("shireDate");
+  let lastMinuteKey = "";
 
   function tick() {
     const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-    gregEl.textContent = now.toLocaleDateString(undefined, {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-    const shireMonth = SHIRE_MONTHS[now.getMonth()];
-    shireEl.textContent = `${now.getDate()} ${shireMonth} · Shire Reckoning`;
+    const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${now.getMinutes()}`;
+    if (minuteKey !== lastMinuteKey) {
+      lastMinuteKey = minuteKey;
+      clockEl.textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      gregEl.textContent = now.toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      const shireMonth = SHIRE_MONTHS[now.getMonth()];
+      shireEl.textContent = `${now.getDate()} ${shireMonth} · Shire Reckoning`;
+    }
+    const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    setTimeout(tick, Math.max(1000, msToNextMinute));
   }
 
   tick();
-  setInterval(tick, 1000);
 }
 
 async function initSearch() {
@@ -146,53 +152,34 @@ function initStarfield() {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let stars = [];
-  let width = 0;
-  let height = 0;
+  // Generate stars once and paint statically (no rAF loop) so GPU stays idle at 0%
+  const starSeeds = Array.from({ length: 72 }, () => ({
+    nx: Math.random(),
+    ny: Math.random() * 0.65,
+    r: 0.7 + Math.random() * 1.3,
+    alpha: 0.3 + Math.random() * 0.55,
+  }));
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(90, Math.max(28, Math.floor((width * height) / 48000)));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height * 0.65,
-      r: 0.7 + Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.4 + Math.random() * 0.9,
-    }));
-  }
-
-  let frame = 0;
-  function draw(ts) {
-    const t = ts * 0.001;
+  function renderStatic() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
     ctx.clearRect(0, 0, width, height);
-    for (const s of stars) {
-      const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
-      ctx.fillStyle = `rgba(255, 244, 210, ${alpha.toFixed(3)})`;
+    for (const s of starSeeds) {
+      ctx.fillStyle = `rgba(255, 244, 210, ${s.alpha.toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    frame = requestAnimationFrame(draw);
   }
 
-  window.addEventListener("resize", resize);
-  resize();
-  frame = requestAnimationFrame(draw);
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    } else if (!document.hidden && !frame) {
-      frame = requestAnimationFrame(draw);
-    }
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderStatic, 120);
   });
+  renderStatic();
 }
 
 function initZenMode() {

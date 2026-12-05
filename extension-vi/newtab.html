@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" data-realm="rivendell">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Mới — Biên Niên Sử Trung Địa</title>
+    <link rel="icon" type="image/png" href="assets/icons/icon48.png" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script src="scripts/prepaint.js"></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <!-- Khung Vương Miện: Thanh Điều Khiển & Thanh Dấu Trang căn chỉnh thẳng hàng -->
+      <header class="aligned-rail">
+        <div class="crown-frame" id="crownFrame">
+          <!-- Thanh Điều Khiển Phía Trên -->
+          <div class="above-bar" id="aboveBar">
+            <div class="brand-group">
+              <svg class="brand-crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 2.5L13.7 9.8L21 12L13.7 14.2L12 21.5L10.3 14.2L3 12L10.3 9.8Z" fill="currentColor" fill-opacity="0.22" />
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              </svg>
+              <span class="brand-title">Vọng Lâu Trung Địa</span>
+            </div>
+
+            <div class="above-controls">
+              <div class="realm-switcher" role="group" aria-label="Cảnh Giới Trung Địa">
+                <button class="realm-btn" type="button" data-realm-choice="rivendell" aria-pressed="true">Rivendell</button>
+                <button class="realm-btn" type="button" data-realm-choice="gondor" aria-pressed="false">Minas Tirith</button>
+                <button class="realm-btn" type="button" data-realm-choice="isengard" aria-pressed="false">Isengard</button>
+                <button class="realm-btn" type="button" data-realm-choice="mordor" aria-pressed="false">Mordor</button>
+                <button class="realm-btn" type="button" data-realm-choice="random" aria-pressed="false" title="Đổi ngẫu nhiên qua 18 cảnh giới Trung Địa mỗi lần mở tab mới">Ngẫu Nhiên</button>
+              </div>
+
+              <button class="pill-btn" type="button" id="scenePickerBtn" aria-expanded="false" title="Chọn trong 18 cảnh giới Trung Địa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m7 15 3.5-3.5 3 3 2.5-2.5L19 15" />
+                </svg>
+                <span id="scenePickerLabel">Rivendell</span>
+              </button>
+
+              <button class="pill-btn" type="button" id="hideUiBtn" title="Ẩn giao diện để thưởng ngoạn hình nền (Phím tắt: H)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                  <path d="M9.9 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.5 17.5 0 0 1-3.3 4.4M6.6 6.6C4 8.4 2 12 2 12s3.5 7 10 7a10.4 10.4 0 0 0 5.4-1.5" />
+                </svg>
+                <span>Ẩn Giao Diện</span>
+              </button>
+
+              <button class="pill-btn" type="button" id="unitToggleBtn" title="Đổi đơn vị độ C / độ F">
+                <span id="unitLabel">°C</span>
+              </button>
+
+              <button class="pill-btn" type="button" id="cityPickerBtn" title="Định vị thành phố quan trắc thời tiết">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 21s-6-5.3-6-10.5a6 6 0 1 1 12 0C18 15.7 12 21 12 21Z" />
+                  <circle cx="12" cy="10.5" r="2.2" />
+                </svg>
+                <span id="cityLabel">TP. Hồ Chí Minh</span>
+              </button>
+
+              <button class="pill-btn" type="button" id="refreshWeatherBtn" title="Đồng bộ dữ liệu thiên tượng mới nhất">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+                <span>Đồng Bộ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh Dấu Trang Kỳ Ảo (Thẳng hàng tuyệt đối với thanh trên) -->
+          <nav class="bookmark-bar" id="bookmarkBar" aria-label="Thanh Dấu Trang Trung Địa">
+            <div class="bookmark-track" id="bookmarkTrack"></div>
+            <div class="bm-overflow-wrap" id="bookmarkOverflowWrap" hidden>
+              <button class="bm-overflow-btn" type="button" id="bookmarkOverflowBtn" aria-expanded="false">
+                <span id="bookmarkOverflowLabel">Thêm</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Đồng Hồ & Thanh Truy Tìm Palantír -->
+      <section class="aligned-rail hero-section" aria-label="Thời Gian và Tìm Kiếm">
+        <div class="clock-readout" id="clockReadout">--:--</div>
+        <div class="date-line">
+          <span id="gregorianDate">Đang mở cuốn biên niên...</span>
+          <span class="date-sep" aria-hidden="true">✦</span>
+          <span id="shireDate">Niên Lịch Xứ Shire</span>
+        </div>
+
+        <form class="search-form" id="searchForm">
+          <div class="search-shell">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              class="search-input"
+              id="searchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Tham vấn Palantír — tìm kiếm hoặc nhập địa chỉ web..."
+              aria-label="Tìm kiếm hoặc nhập địa chỉ web"
+            />
+            <select class="search-engine-select" id="searchEngine" aria-label="Công Cụ Tìm Kiếm">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+            </select>
+            <button class="search-submit" type="submit">Truy Tìm</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Bảng Thông Tin Chính -->
+      <main class="aligned-rail dashboard-grid">
+        <!-- Thiên Tượng & Khí Quyển Palantír (Nhiệt độ, UV, US AQI) -->
+        <section class="card" aria-label="Thời Tiết, Chỉ Số UV và Chất Lượng Không Khí">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="11" r="6.5" />
+                <path d="M7 20h10M9 17l1-2M15 17l-1-2" />
+              </svg>
+              <h2 class="card-title">Thiên Tượng &amp; Khí Quyển Palantír</h2>
+            </div>
+            <div class="weather-header-right">
+              <div class="realm-switcher" role="group" aria-label="Chế Độ Dự Báo">
+                <button class="realm-btn" type="button" data-weather-view="today" aria-pressed="true">Hôm Nay</button>
+                <button class="realm-btn" type="button" data-weather-view="week" aria-pressed="false">7 Ngày Tới</button>
+              </div>
+              <span class="card-subtitle" id="weatherUpdated">Đang quan sát bầu trời...</span>
+            </div>
+          </div>
+
+          <div class="weather-layout" id="weatherTodayView">
+            <div class="weather-primary">
+              <div class="weather-hero-row">
+                <div class="temp-block">
+                  <div class="temp-value" id="tempValue">--°</div>
+                  <div class="weather-lore" id="weatherLore">Đang phóng tầm mắt khắp Trung Địa...</div>
+                  <div class="weather-real-cond" id="weatherRealCond">Đang tải dữ liệu thiên tượng</div>
+                </div>
+                <div class="weather-visual" id="weatherVisual" aria-hidden="true"></div>
+              </div>
+
+              <div class="weather-stats-row">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Cảm Giác Như</span>
+                  <span class="mini-stat-val" id="feelsLikeVal">--°</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Độ Ẩm</span>
+                  <span class="mini-stat-val" id="humidityVal">--%</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Sức Gió</span>
+                  <span class="mini-stat-val" id="windVal">-- km/h</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Cao / Thấp</span>
+                  <span class="mini-stat-val" id="highLowVal">--° / --°</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-stack">
+              <!-- Chỉ Số UV -->
+              <div class="metric-box">
+                <div class="metric-top">
+                  <div class="metric-label-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" />
+                    </svg>
+                    <span>Chỉ Số UV</span>
+                  </div>
+                  <span class="metric-badge" id="uvBadge">--</span>
+                </div>
+                <div class="metric-main">
+                  <div class="metric-number" id="uvValue">--</div>
+                  <div class="metric-desc" id="uvLore">Ánh dương xứ Anor</div>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="uvMeter" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Chỉ Số Chất Lượng Không Khí (US AQI) -->
+              <div class="metric-box">
+                <div class="metric-top">
+                  <div class="metric-label-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5" />
+                    </svg>
+                    <span>Không Khí (US AQI)</span>
+                  </div>
+                  <span class="metric-badge" id="aqiBadge">--</span>
+                </div>
+                <div class="metric-main">
+                  <div class="metric-number" id="aqiValue">--</div>
+                  <div class="metric-desc" id="aqiDetails">PM2.5: -- µg/m³</div>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill" id="aqiMeter" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dự Báo 7 Ngày Tới -->
+          <div class="week-forecast-grid" id="weatherWeekView" hidden></div>
+        </section>
+
+        <!-- Biên Niên Sử Lữ Khách -->
+        <aside class="card" aria-label="Biên Niên Sử và Châm Ngôn Lữ Khách">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+              </svg>
+              <h2 class="card-title">Biên Niên Sử Lữ Khách</h2>
+            </div>
+            <button class="pill-btn" type="button" id="nextQuoteBtn" title="Ngẫu nhiên một lời vàng khác">Lời Vàng Tiếp</button>
+          </div>
+
+          <figure class="lore-quote-box">
+            <blockquote class="lore-quote-text" id="loreQuoteText">
+              “Điều duy nhất chúng ta phải quyết định là làm gì với quỹ thời gian đã được ban tặng.”
+            </blockquote>
+            <figcaption class="lore-quote-meta">
+              <div class="lore-quote-character" id="loreQuoteCharacter">— Gandalf Áo Xám</div>
+              <div class="lore-quote-footer">
+                <span class="lore-quote-author" id="loreQuoteAuthor">J.R.R. Tolkien · Đoàn Hộ Nhẫn</span>
+                <span class="lore-quote-day" id="loreQuoteDay">Ngày 1/365</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="notes-wrap">
+            <label class="notes-label" for="chronicleNotes">Hành Trình &amp; Ghi Chú Thực Địa</label>
+            <textarea
+              class="notes-area"
+              id="chronicleNotes"
+              placeholder="Ghi lại tâm nguyện, nhiệm vụ hoặc liên kết cho chặng đường phía trước..."
+            ></textarea>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Hộp Thả Xuống Cho Thư Mục Dấu Trang -->
+    <div class="bm-popover" id="bookmarkPopover" hidden role="menu"></div>
+
+    <!-- Hộp Thả Xuống Chọn 18 Cảnh Giới Trung Địa -->
+    <div class="bm-popover" id="scenePopover" hidden role="menu"></div>
+
+    <!-- Thanh Điều Khiển Nổi Khi Ẩn Giao Diện (Chế Độ Ngắm Hình Nền) -->
+    <div class="zen-controls" id="zenControls" hidden aria-label="Điều Khiển Xem Hình Nền">
+      <span class="zen-scene-name" id="zenSceneName">Rivendell</span>
+      <button class="pill-btn" type="button" id="zenNextSceneBtn" title="Chuyển ngẫu nhiên sang một cảnh giới khác">
+        <span>Cảnh Tiếp Theo</span>
+      </button>
+      <button class="pill-btn" type="button" id="showUiBtn" title="Hiện lại toàn bộ giao diện (Phím tắt: H hoặc Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span>Hiện Giao Diện</span>
+      </button>
+    </div>
+
+    <!-- Hộp Thoại Định Vị Thành Phố -->
+    <div class="modal-backdrop" id="cityModal" hidden role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="cityModalTitle">Định Vị Vọng Lâu Quan Trắc</h2>
+          <button class="pill-btn" type="button" id="closeCityModalBtn">Đóng</button>
+        </div>
+
+        <button class="pill-btn" type="button" id="useGeolocationBtn">
+          Dùng Vị Trí Trình Duyệt Hiện Tại
+        </button>
+
+        <div class="city-search-row">
+          <input
+            class="city-input"
+            id="citySearchInput"
+            type="text"
+            placeholder="Tìm thành phố (vd: Hà Nội, TP.HCM, Tokyo, London)..."
+          />
+          <button class="search-submit" type="button" id="citySearchBtn">Tìm</button>
+        </div>
+
+        <div class="preset-cities" id="presetCities">
+          <button class="pill-btn" type="button" data-city="TP. Hồ Chí Minh" data-lat="10.8231" data-lon="106.6297">TP. Hồ Chí Minh</button>
+          <button class="pill-btn" type="button" data-city="Hà Nội" data-lat="21.0285" data-lon="105.8542">Hà Nội</button>
+          <button class="pill-btn" type="button" data-city="Tokyo" data-lat="35.6762" data-lon="139.6503">Tokyo</button>
+          <button class="pill-btn" type="button" data-city="London" data-lat="51.5072" data-lon="-0.1276">London</button>
+          <button class="pill-btn" type="button" data-city="Wellington" data-lat="-41.2865" data-lon="174.7762">Wellington</button>
+        </div>
+
+        <div class="city-results" id="cityResults"></div>
+      </div>
+    </div>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

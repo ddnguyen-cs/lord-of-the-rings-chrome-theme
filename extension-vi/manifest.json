@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Biên Niên Sử Trung Địa — New Tab Chúa Nhẫn 4K (Việt Hóa)",
+  "version": "1.0.0",
+  "description": "Trang Tab Mới chủ đề Chúa Tể Những Chiếc Nhẫn tối ưu màn hình 4K 32-inch: thanh dấu trang kỳ ảo, thiên tượng thời gian thực (Nhiệt độ, UV, US AQI) và 18 cảnh giới Trung Địa.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "favicon"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://air-quality-api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ]
+}

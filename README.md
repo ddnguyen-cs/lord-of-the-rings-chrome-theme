@@ -28,8 +28,9 @@ Under Google Chrome’s extension architecture, a single `manifest.json` cannot 
 
 | Artifact | Directory | What It Transforms |
 | :--- | :--- | :--- |
-| **Native Chrome Theme** | [`theme/`](theme/) | Window frame, active & inactive tabs, omnibox, native bookmark bar colors/tints, and seamless horizontally-tileable Elvish filigree textures (`theme_frame`, `theme_tab_background`, `theme_toolbar`). |
-| **Middle-earth New Tab Extension** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **5 color palettes &amp; 18 Middle-earth scenes**, **Hide/Show UI Zen Mode**, **Palantír Sky &amp; Air Watch** (Today + Next 7 Days, UV, AQI), **Fantasy Bookmark Bar**, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
+| **Native Chrome Theme (EN / VI)** | [`theme/`](theme/) · [`theme-vi/`](theme-vi/) | Window frame, active & inactive tabs, omnibox, native bookmark bar colors/tints, and seamless horizontally-tileable Elvish filigree textures (`theme_frame`, `theme_tab_background`, `theme_toolbar`). |
+| **Middle-earth New Tab Extension (EN)** | [`extension/`](extension/) | Custom 4K LOTR New Tab dashboard with **5 color palettes &amp; 18 Middle-earth scenes**, **Hide/Show UI Zen Mode**, **Palantír Sky &amp; Air Watch** (Today + Next 7 Days, UV, AQI), **Fantasy Bookmark Bar**, Shire Reckoning clock, search bar, and Traveler’s Chronicle. |
+| **Biên Niên Sử Trung Địa (Việt Hóa)** | [`extension-vi/`](extension-vi/) | Full literary Vietnamese edition (*Chúa Tể Những Chiếc Nhẫn* style) with **365 unique daily Tolkien quotes** (`Ngày N/365` + Character &amp; Source), localized Shire calendar, and preserved technical units (`°C/°F`, `UV`, `US AQI`, `PM2.5`, `km/h`). |
 
 ---
 
@@ -223,9 +224,9 @@ Because both packages are distributed cleanly as unpacked Manifest V3 extensions
 2. Open Google Chrome and navigate to **`chrome://extensions`**.
 3. Toggle **Developer mode** ON in the top-right corner.
 4. **Install the Native Chrome Theme**:
-   * Click **Load unpacked** and select the **`theme/`** folder inside the repository.
+   * Click **Load unpacked** and select **`theme/`** (or **`theme-vi/`** for Vietnamese).
 5. **Install the Middle-earth New Tab Extension**:
-   * Click **Load unpacked** again and select the **`extension/`** folder inside the repository.
+   * Click **Load unpacked** again and select **`extension/`** (or **`extension-vi/`** for the full Vietnamese edition with 365 daily quotes).
 6. Press **`Ctrl + T`** (Windows/Linux) or **`Cmd + T`** (macOS) to open a New Tab and step into Rivendell.
    * *Tip*: Click the **city pill** in the top bar to switch to your city or enable Geolocation.
 
@@ -282,6 +283,8 @@ lord-of-the-rings-chrome-theme/
 │   └── assets/
 │       ├── icons/                      # 16px, 48px, 128px golden Ring & Star emblems
 │       └── wallpapers/                 # 18 Middle-earth 2K+ (1440p/2752×1536) fast-loading artworks
+├── theme-vi/                           # Vietnamese Native Chrome Theme (Manifest V3)
+├── extension-vi/                       # Vietnamese New Tab Extension (365 daily quotes + full UI)
 ├── scripts/
 │   └── generate_theme_assets.py        # Pure Python generator for seamless PNGs & icons
 ├── docs/screenshots/                   # Desktop & narrow-resize verification screenshots
